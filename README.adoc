@@ -32,7 +32,7 @@ mvn generate-sources
 
 == Useful OpenRewrite recipes
 
-* https://codegenomeproject.org/recipes/org.openrewrite.java.spring.NoHttpExchangeAnnotation (https://github.com/openrewrite/rewrite-spring/blob/main/src/main/java/org/openrewrite/java/spring/NoHttpExchangeAnnotation.java[source])
+* https://codegenomeproject.org/recipes/org.openrewrite.java.spring.NoHttpExchangeAnnotation[Remove HttpExchange annotations] (https://github.com/openrewrite/rewrite-spring/blob/main/src/main/java/org/openrewrite/java/spring/NoHttpExchangeAnnotation.java[source])
 
 == Spring
 
