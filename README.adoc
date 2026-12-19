@@ -24,6 +24,12 @@ mvn generate-sources
 *** https://github.com/OpenAPITools/openapi-generator/blob/master/modules/openapi-generator/src/main/resources/JavaSpring/libraries/spring-http-interface/api.mustache[interface template]
 *** https://github.com/OpenAPITools/openapi-generator/blob/master/modules/openapi-generator/src/main/resources/JavaSpring/pathParams.mustache[pathParams.mustache]
 
+== OpenAPI examples
+
+* link:src/main/resources/world/openapi.yaml[World API - OpenAPI 3.1] - provided
+* https://github.com/swagger-api/swagger-petstore/blob/swagger-petstore-v3-1.0.29/src/main/resources/openapi.yaml[Swagger Petstore - OpenAPI 3.0] - v1.0.29
+* https://github.com/swagger-api/swagger-petstore/blob/swagger-petstore-v31-1.0.11/src/main/webapp/design-first/petstore.yaml[Swagger Petstore - OpenAPI 3.1] - v1.0.11
+
 == Spring
 
 * https://docs.spring.io/spring-framework/reference/integration/rest-clients.html#rest-http-interface[REST Clients / HTTP Interface]
