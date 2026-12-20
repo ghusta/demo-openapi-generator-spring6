@@ -127,6 +127,10 @@
                                 <reactive>false</reactive>
                                 <useBeanValidation>false</useBeanValidation>
 
+                                <useSpringBoot4>true</useSpringBoot4>
+                                <useJackson3>true</useJackson3>
+                                <useJspecify>true</useJspecify>
+
                                 <documentationProvider>none</documentationProvider>
                                 <annotationLibrary>none</annotationLibrary> <!-- swagger2 -->
                             </configOptions>
