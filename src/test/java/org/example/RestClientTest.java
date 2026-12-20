@@ -5,6 +5,7 @@ import com.example.client.api.CountryApi;
 import com.example.client.model.City;
 import com.example.client.model.Country;
 import com.example.client.model.PagedModelCity;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayNameGeneration;
 import org.junit.jupiter.api.DisplayNameGenerator;
 import org.junit.jupiter.api.Test;
@@ -19,15 +20,22 @@ import static org.assertj.core.api.Assertions.assertThat;
 @DisplayNameGeneration(DisplayNameGenerator.ReplaceUnderscores.class)
 class RestClientTest {
 
-    @Test
-    @SuppressWarnings("all")
-    void api_call_getAllCities() {
+    private CityApi cityApi;
+    private CountryApi countryApi;
+
+    @BeforeEach
+    void setUp() {
         RestClient restClient = RestClient.builder().baseUrl("http://localhost:8080/").build();
         RestClientAdapter adapter = RestClientAdapter.create(restClient);
         HttpServiceProxyFactory factory = HttpServiceProxyFactory.builderFor(adapter).build();
 
-        CityApi cityApi = factory.createClient(CityApi.class);
+        cityApi = factory.createClient(CityApi.class);
+        countryApi = factory.createClient(CountryApi.class);
+    }
 
+    @Test
+    @SuppressWarnings("all")
+    void api_call_getAllCities() {
         List<City> allCities = cityApi.getAllCities();
         assertThat(allCities).isNotEmpty();
         System.out.println(allCities.size());
@@ -36,12 +44,6 @@ class RestClientTest {
     @Test
     @SuppressWarnings("all")
     void api_call_getCitiesByPage() {
-        RestClient restClient = RestClient.builder().baseUrl("http://localhost:8080/").build();
-        RestClientAdapter adapter = RestClientAdapter.create(restClient);
-        HttpServiceProxyFactory factory = HttpServiceProxyFactory.builderFor(adapter).build();
-
-        CityApi cityApi = factory.createClient(CityApi.class);
-
         PagedModelCity citiesPage5 = cityApi.getAllCitiesPaginated(5, 10, null);
         assertThat(citiesPage5.getContent()).isNotEmpty();
         System.out.println(citiesPage5.getPage().getSize());
@@ -51,14 +53,15 @@ class RestClientTest {
     @Test
     @SuppressWarnings("all")
     void api_call_getAllCountries() {
-        RestClient restClient = RestClient.builder().baseUrl("http://localhost:8080/").build();
-        RestClientAdapter adapter = RestClientAdapter.create(restClient);
-        HttpServiceProxyFactory factory = HttpServiceProxyFactory.builderFor(adapter).build();
-
-        CountryApi countryApi = factory.createClient(CountryApi.class);
-
         List<Country> allCountries = countryApi.getAllCountries();
         assertThat(allCountries).isNotEmpty();
         System.out.println(allCountries.size());
     }
+
+    @Test
+    void api_call_getCountryByCode() {
+        Country fra = countryApi.getCountryByCode("FRA");
+        assertThat(fra).isNotNull();
+    }
+
 }
