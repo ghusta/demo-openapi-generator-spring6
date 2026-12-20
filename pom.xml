@@ -115,6 +115,7 @@
                                 <interfaceOnly>true</interfaceOnly>
                                 <dateLibrary>java8</dateLibrary>
                                 <library>spring-http-interface</library>
+                                <useTags>true</useTags>
                                 <useResponseEntity>false</useResponseEntity>
                                 <reactive>false</reactive>
                                 <useBeanValidation>false</useBeanValidation>
