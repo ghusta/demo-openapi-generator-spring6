@@ -25,6 +25,7 @@ class RestClientTest {
 
     @BeforeEach
     void setUp() {
+        // see https://spring.io/blog/2025/09/23/http-service-client-enhancements
         RestClient restClient = RestClient.builder().baseUrl("http://localhost:8080/").build();
         RestClientAdapter adapter = RestClientAdapter.create(restClient);
         HttpServiceProxyFactory factory = HttpServiceProxyFactory.builderFor(adapter).build();
