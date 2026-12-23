@@ -122,6 +122,7 @@
                                 <dateLibrary>java8</dateLibrary>
                                 <library>spring-http-interface</library>
                                 <useTags>true</useTags>
+                                <useRecords>true</useRecords>
                                 <useResponseEntity>false</useResponseEntity>
                                 <reactive>false</reactive>
                                 <useBeanValidation>false</useBeanValidation>
