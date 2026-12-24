@@ -30,9 +30,8 @@ class RestClientTest {
         RestClient restClient = RestClient.builder()
                 .baseUrl("http://localhost:%d/".formatted(port))
                 .build();
-        RestClientAdapter adapter = RestClientAdapter.create(restClient);
-        HttpServiceProxyFactory factory =
-                HttpServiceProxyFactory.builderFor(adapter).build();
+        HttpServiceProxyFactory factory = HttpServiceProxyFactory.builderFor(RestClientAdapter.create(restClient))
+                .build();
 
         cityApi = factory.createClient(CityApi.class);
         countryApi = factory.createClient(CountryApi.class);
