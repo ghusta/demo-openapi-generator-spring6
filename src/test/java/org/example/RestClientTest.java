@@ -50,9 +50,9 @@ class RestClientTest {
     @SuppressWarnings("all")
     void api_call_getCitiesByPage() {
         PagedModelCity citiesPage5 = cityApi.getAllCitiesPaginated(5, 10, null);
-        assertThat(citiesPage5.getContent()).isNotEmpty();
-        System.out.println(citiesPage5.getPage().getSize());
-        System.out.println(citiesPage5.getContent().get(0).toString());
+        assertThat(citiesPage5.content()).isNotEmpty();
+        System.out.println(citiesPage5.page().size());
+        System.out.println(citiesPage5.content().get(0).toString());
     }
 
     @Test
