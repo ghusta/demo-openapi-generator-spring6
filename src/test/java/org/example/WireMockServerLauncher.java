@@ -1,5 +1,6 @@
 package org.example;
 
+import com.example.client.api.CountryApi;
 import com.github.tomakehurst.wiremock.WireMockServer;
 import com.github.tomakehurst.wiremock.client.MappingBuilder;
 import com.github.tomakehurst.wiremock.core.Options;
@@ -22,9 +23,8 @@ public class WireMockServerLauncher {
     }
 
     public static MappingBuilder stubGetCountryByCode200Json(String code, String response) {
-        MappingBuilder stub = get(urlPathTemplate("/api/countries/{code}"))
-                .willReturn(okJson(response)
-                );
+        MappingBuilder stub =
+                get(urlPathTemplate(CountryApi.PATH_GET_COUNTRY_BY_CODE)).willReturn(okJson(response));
 
         stub = stub.withPathParam("code", equalTo(code));
 
