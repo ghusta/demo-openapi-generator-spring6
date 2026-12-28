@@ -97,6 +97,17 @@
                 <version>7.29.0</version>
                 <executions>
                     <execution>
+                        <id>validate-api-client</id>
+                        <goals>
+                            <goal>validate</goal>
+                        </goals>
+                        <phase>generate-sources</phase>
+                        <configuration>
+                            <!-- Path to your OpenAPI spec -->
+                            <inputSpec>${project.basedir}/src/main/resources/world/openapi.yaml</inputSpec>
+                        </configuration>
+                    </execution>
+                    <execution>
                         <id>generate-api-client</id>
                         <goals>
                             <goal>generate</goal>
