@@ -101,7 +101,7 @@
                         <goals>
                             <goal>validate</goal>
                         </goals>
-                        <phase>generate-sources</phase>
+                        <phase>validate</phase>
                         <configuration>
                             <!-- Path to your OpenAPI spec -->
                             <inputSpec>${project.basedir}/src/main/resources/world/openapi.yaml</inputSpec>
